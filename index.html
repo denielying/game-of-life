@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conway's Game of Life — Custom Rulestrings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container" id="app-container">
+    <header>
+      <h1>Game of Life</h1>
+      <p class="subtitle">Explore Life-like cellular automata with any <code>B/S</code> or <code>S/B</code> rulestring.</p>
+    </header>
+
+    <section class="controls">
+      <div class="control-group">
+        <button id="play-btn" class="primary">Play</button>
+        <button id="back-btn" disabled>◀ Back</button>
+        <button id="step-btn">Step ▶</button>
+        <button id="forward-btn" disabled>Redo ▶</button>
+        <button id="random-btn">Randomize</button>
+        <button id="clear-btn">Clear</button>
+        <button id="fullscreen-btn">Fullscreen</button>
+
+        <label class="history-label" for="history-range">
+          History: <span id="history-info">0 / 0</span>
+        </label>
+        <input id="history-range" type="range" min="0" max="0" value="0" disabled />
+      </div>
+
+      <div class="control-group rulestring-group">
+        <label for="preset-select">Preset:</label>
+        <select id="preset-select"></select>
+
+        <label for="rulestring-input">Rulestring:</label>
+        <input id="rulestring-input" type="text" value="B3/S23" placeholder="e.g. B3/S23 or 23/3" spellcheck="false" />
+        <button id="apply-rule-btn">Apply</button>
+      </div>
+
+      <div class="control-group">
+        <label for="pattern-select">Pattern:</label>
+        <select id="pattern-select">
+          <option value="glider">Glider</option>
+          <option value="blinker">Blinker</option>
+          <option value="pulsar">Pulsar</option>
+          <option value="gosper">Gosper Glider Gun</option>
+          <option value="rpentomino">R-pentomino</option>
+          <option value="replicator">HighLife Replicator</option>
+        </select>
+        <button id="stamp-btn">Stamp Center</button>
+
+        <label for="speed-range">Speed: <span id="speed-value">15</span> fps</label>
+        <input id="speed-range" type="range" min="1" max="60" value="15" />
+
+        <label class="checkbox-label">
+          <input id="wrap-checkbox" type="checkbox" checked />
+          Wrap edges
+        </label>
+
+        <label class="checkbox-label">
+          <input id="infinite-checkbox" type="checkbox" />
+          Infinite board
+        </label>
+
+        <button id="reset-view-btn" hidden>Reset View</button>
+      </div>
+    </section>
+
+    <div id="rule-error" class="error" hidden></div>
+
+    <div class="stats">
+      <span>Rule: <strong id="active-rule">B3/S23</strong></span>
+      <span>Generation: <strong id="generation-count">0</strong></span>
+      <span>Population: <strong id="population-count">0</strong></span>
+      <span id="view-stat" hidden>Center: <strong id="view-center">0, 0</strong> · Zoom: <strong id="zoom-level">8px</strong></span>
+      <div id="age-key" class="age-key" aria-label="Cell age color key">
+        <span class="age-key-title">Cell age:</span>
+      </div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="life-canvas" width="720" height="480"></canvas>
+      <div id="cell-tooltip" class="cell-tooltip" hidden></div>
+    </div>
+
+    <footer>
+      Click or drag to draw/erase cells. In infinite mode: right-drag (or Shift+drag) to pan, scroll to zoom.
+    </footer>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

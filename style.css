@@ -257,3 +257,78 @@ footer {
   font-size: 0.84rem;
   color: var(--muted);
 }
+
+.lifewiki-dialog {
+  background: #141821;
+  color: #e2e8f0;
+  border: 1px solid #2a2f3d;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 520px;
+  width: 90%;
+}
+
+.lifewiki-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.lifewiki-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lifewiki-form h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.lifewiki-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.lifewiki-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0a0c10;
+  color: #e2e8f0;
+  border: 1px solid #2a2f3d;
+  border-radius: 6px;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  resize: vertical;
+}
+
+.lifewiki-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.lifewiki-fetch-row {
+  display: flex;
+  gap: 8px;
+}
+
+.lifewiki-fetch-row input {
+  flex: 1;
+  background: #0a0c10;
+  color: #e2e8f0;
+  border: 1px solid #2a2f3d;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+.lifewiki-tutorial {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

@@ -49,6 +49,9 @@
           <option value="replicator">HighLife Replicator</option>
         </select>
         <button id="stamp-btn">Stamp Center</button>
+        <input id="lifewiki-quick-input" type="text" placeholder="LifeWiki name (e.g. copperhead)" spellcheck="false" />
+        <button id="lifewiki-quick-btn">Fetch</button>
+        <button id="paste-lifewiki-btn">Paste LifeWiki</button>
 
         <label for="speed-range">Speed: <span id="speed-value">15</span> fps</label>
         <input id="speed-range" type="range" min="1" max="60" value="15" />
@@ -64,6 +67,7 @@
         </label>
 
         <button id="reset-view-btn" hidden>Reset View</button>
+        <button id="auto-zoom-btn" hidden>Auto Zoom</button>
       </div>
     </section>
 
@@ -85,9 +89,34 @@
     </div>
 
     <footer>
-      Click or drag to draw/erase cells. In infinite mode: right-drag (or Shift+drag) to pan, scroll to zoom.
+      Click or drag to draw/erase cells. In infinite mode: WASD or right-drag (or Shift+drag) to pan, scroll to zoom.
     </footer>
   </div>
+
+  <dialog id="lifewiki-dialog" class="lifewiki-dialog">
+    <form method="dialog" class="lifewiki-form">
+      <h3>Paste from LifeWiki</h3>
+      <ol class="lifewiki-tutorial">
+        <li>Open any pattern page on <strong>conwaylife.com/wiki</strong>.</li>
+        <li>In the infobox, open <strong>Pattern files → RLE</strong> (or <strong>Plaintext</strong>) and copy the text.</li>
+        <li>Paste it below and click <strong>Stamp Pattern</strong> (the rulestring updates automatically if present).</li>
+      </ol>
+      <div class="lifewiki-fetch-row">
+        <input id="lifewiki-name-input" type="text" placeholder="Pattern name (e.g. glider, lwss, copperhead)" spellcheck="false" />
+        <button type="button" id="lifewiki-fetch-btn">Fetch &amp; Stamp</button>
+      </div>
+      <textarea id="lifewiki-input" rows="8" placeholder="x = 3, y = 3, rule = B3/S23&#10;bo$2bo$3o!" spellcheck="false"></textarea>
+      <label class="checkbox-label">
+        <input id="lifewiki-apply-rule" type="checkbox" checked />
+        Apply rulestring from RLE header (if present)
+      </label>
+      <div id="lifewiki-error" class="error" hidden></div>
+      <div class="lifewiki-actions">
+        <button type="button" id="lifewiki-cancel-btn">Cancel</button>
+        <button type="submit" id="lifewiki-stamp-btn" class="primary">Stamp Pattern</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="engine.js"></script>
   <script src="app.js"></script>
